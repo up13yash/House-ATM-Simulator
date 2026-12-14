@@ -16,14 +16,26 @@ def clear():
     for w in root.winfo_children():
         w.destroy()
 
+def start_page():
+    clear()
+    tk.Label(root, text="House ATM", font=("Arial", 20, "bold")).pack(pady=40)
+    tk.Label(root, text="Welcome! Please Insert Your Card\n(Swagat hai! Apna Card Daalo)", font=("Arial", 12)).pack(pady=20)
+    
+    def insert_card():
+        messagebox.showinfo("Card Inserted", "Card Inserted Successfully!\n(Card lag gaya bhai, ab Account No aur PIN daalo)")
+        login_page()
+
+    tk.Button(root, text="Insert Your Card (Card Daalo)", width=32, font=("Arial", 11, "bold"), command=insert_card).pack(pady=25, ipady=6)
+
 def login_page():
     global tries
     tries = 0
     clear()
     
-    tk.Label(root, text="House ATM", font=("Arial", 18, "bold")).pack(pady=20)
+    tk.Label(root, text="House ATM", font=("Arial", 18, "bold")).pack(pady=15)
+    tk.Label(root, text="Card Detected - Enter Details (Card Lag Gaya)", font=("Arial", 10, "bold"), fg="green").pack(pady=5)
     
-    tk.Label(root, text="Enter Account Number (Account Number Daalo):", font=("Arial", 10)).pack()
+    tk.Label(root, text="Enter Account Number (Account Number Daalo):", font=("Arial", 10)).pack(pady=(10, 0))
     e_acc = tk.Entry(root, width=28, font=("Arial", 11))
     e_acc.pack(pady=6, ipady=3)
     
@@ -46,9 +58,10 @@ def login_page():
             else:
                 messagebox.showwarning("Wrong (Galat)", f"PIN is wrong! (PIN galat hai!) {3-tries} tries left (chance bache hain.)")
 
-    tk.Button(root, text="Go Inside (Ander Chalo)", width=32, font=("Arial", 10, "bold"), command=check).pack(pady=14, ipady=4)
-    tk.Button(root, text="Open New Account (Naya Khata Kholo)", width=32, font=("Arial", 10, "bold"), command=new_acc_page).pack(ipady=4)
-    tk.Label(root, text="Test -> Acc: 1001 | PIN: 1234", fg="gray", font=("Arial", 10)).pack(pady=20)
+    tk.Button(root, text="Proceed (Aage Badho)", width=32, font=("Arial", 10, "bold"), command=check).pack(pady=12, ipady=4)
+    tk.Button(root, text="Open New Account (Naya Khata Kholo)", width=32, font=("Arial", 10, "bold"), command=new_acc_page).pack(pady=5, ipady=4)
+    tk.Button(root, text="Cancel / Eject Card (Card Nikalo)", width=32, font=("Arial", 10), command=start_page).pack(pady=5, ipady=3)
+    tk.Label(root, text="Test -> Acc: 1001 | PIN: 1234", fg="gray", font=("Arial", 10)).pack(pady=15)
 
 def new_acc_page():
     clear()
@@ -114,15 +127,19 @@ def menu_page():
             u["pin"] = p
             messagebox.showinfo("Done", "New PIN set successfully! (Naya PIN set ho gaya!)")
 
+    def collect_card():
+        messagebox.showinfo("Card Ejected", "Please collect your card! (Apna card nikal lo bhai!)")
+        start_page()
+
     btns = [
         ("Withdraw Money (Paise Nikalo)", nikalna),
         ("Deposit Money (Paise Jma)", jma),
         ("Transaction History (Pichla Hisab)", hisab),
         ("Change PIN (PIN Badlo)", pin_badlo),
-        ("Logout (Bahar Niklo)", login_page)
+        ("Collect Your Card (Card Nikalo)", collect_card)
     ]
     for text, fn in btns:
         tk.Button(root, text=text, width=32, font=("Arial", 10, "bold"), command=fn).pack(pady=6, ipady=4)
 
-login_page()
+start_page()
 root.mainloop()
